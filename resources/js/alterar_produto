@@ -1,0 +1,56 @@
+$(document).ready(function(){
+
+    alert("Tudo funcionando");
+
+
+    $("#salvar").click(function(){
+        const id = $("#produto_id").val() || $("#id").val();
+
+        if (!id) {
+            alert("Informe o ID do produto para alterar.");
+            return;
+        }
+
+        $.ajax({
+            url: "../api/alterar_produto/" + id,
+            method: "PUT",
+            data: { 
+
+               
+                nome : $("#nome").val() ,
+                descricao: $("#descricao").val(),
+                valor: $("#valor").val(),
+                preco_promocional: $("#preco_promocional").val(),
+                quant_estoque : $("#quant_estoque").val() ,
+                categoria: $("#categoria").val(),
+                imagem: $("#imagem").val(),
+                dimensoes: $("#dimensoes").val(),
+                fabricante: $("#fabricante").val(),
+               
+                
+
+             },
+
+
+
+
+
+
+            success: function (res) {
+
+                alert("Alterado com sucesso")
+            },
+
+            error: function () {
+                alert("Erro ao alterar produto.");
+            },
+
+            
+
+        });
+
+    });
+
+
+
+});
