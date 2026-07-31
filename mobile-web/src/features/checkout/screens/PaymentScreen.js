@@ -1,11 +1,4 @@
 import { ScreenMessage } from '../../../shared/components';
-
 export default function PaymentScreen() {
-  return (
-    <ScreenMessage
-      pageLabel="Você está no Pagamento"
-      title="Pagamento"
-      description="Esta etapa será conectada ao meio de pagamento escolhido quando o contrato estiver definido."
-    />
-  );
+  return <ScreenMessage pageLabel="CHECKOUT · 02" title="Pagamento" description="Pagamento disponível em breve. Nenhuma cobrança é realizada nesta versão." />;
 }

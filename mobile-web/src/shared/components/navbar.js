@@ -1,120 +1,42 @@
-import { useState } from 'react';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import { PawIcon } from './PawIcon';
+import { router, usePathname } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { theme } from '../constants/theme';
+import { useStore } from '../state/StoreProvider';
 
-const activeColor = '#07bebb';
-const mutedColor = '#8f9aa3';
-
-function NavItem({ compact, icon, label, route }) {
-  const [hovered, setHovered] = useState(false);
-  const color = hovered ? activeColor : mutedColor;
-
-  return (
-    <Pressable
-      style={[styles.item, compact ? styles.itemCompact : styles.itemDesktop, styles.navButton]}
-      onHoverIn={() => setHovered(true)}
-      onHoverOut={() => setHovered(false)}
-      onPress={() => router.push(route)}
-    >
-      <Ionicons name={icon} size={24} color={color} />
-      <Text
-        numberOfLines={1}
-        style={[styles.text, compact && styles.textCompact]}
-      >
-        {label}
-      </Text>
-    </Pressable>
-  );
-}
-
-function CenterNavItem({ compact }) {
-  const [hovered, setHovered] = useState(false);
-  const size = compact
-    ? hovered ? 104 : 94
-    : hovered ? 165 : 150;
-
-  return (
-    <Pressable
-      style={[
-        styles.item,
-        compact ? styles.itemCompact : styles.itemDesktop,
-        compact ? styles.centerItemCompact : styles.centerItem,
-      ]}
-      onHoverIn={() => setHovered(true)}
-      onHoverOut={() => setHovered(false)}
-      onPress={() => router.push('/servicos')}
-    >
-      <PawIcon size={size} />
-    </Pressable>
-  );
-}
+const items = [
+  { label: 'Início', icon: 'home-outline', active: 'home', route: '/inicio' },
+  { label: 'Catálogo', icon: 'grid-outline', active: 'grid', route: '/produtos' },
+  { label: 'Favoritos', icon: 'heart-outline', active: 'heart', route: '/favoritos' },
+  { label: 'Carrinho', icon: 'bag-outline', active: 'bag', route: '/carrinho' },
+  { label: 'Perfil', icon: 'person-outline', active: 'person', route: '/perfil' },
+];
 
 export function Navbar() {
-  const { width } = useWindowDimensions();
-  const compact = width < 600;
-
+  const pathname = usePathname();
+  const { count } = useStore();
   return (
-    <View style={[styles.navbar, compact && styles.navbarCompact]}>
-      <NavItem compact={compact} icon="home" label="Início" route="/inicio" />
-      <NavItem compact={compact} icon="calendar-outline" label="Agendamentos" route="/agendamentos" />
-
-      <CenterNavItem compact={compact} />
-
-      <NavItem compact={compact} icon="heart-outline" label="Favoritos" route="/favoritos" />
-      <NavItem compact={compact} icon="person-outline" label="Perfil" route="/perfil" />
+    <View style={styles.bar}>
+      {items.map((item) => {
+        const selected = pathname.includes(item.route);
+        return (
+          <Pressable key={item.route} onPress={() => router.replace(item.route)} style={styles.item}>
+            <View>
+              <Ionicons name={selected ? item.active : item.icon} size={22} color={selected ? theme.colors.accent : theme.colors.muted} />
+              {item.route === '/carrinho' && count > 0 && <Text style={styles.count}>{count}</Text>}
+            </View>
+            <Text style={[styles.label, selected && styles.selected]}>{item.label}</Text>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  navbar: {
-    alignItems: 'center',
-    backgroundColor: 'white',
-    borderTopColor: '#e0e0e0',
-    borderTopWidth: 1,
-    flexDirection: 'row',
-    height: 86,
-    justifyContent: 'space-around',
-    overflow: 'visible',
-    paddingBottom: 12,
-    paddingTop: 8,
-  },
-  navbarCompact: {
-    paddingHorizontal: 0,
-  },
-  item: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  itemDesktop: {
-    minWidth: 78,
-  },
-  itemCompact: {
-    flex: 1,
-    minWidth: 0,
-  },
-  navButton: {
-    borderRadius: 12,
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-  },
-  centerItem: {
-    marginTop: -46,
-  },
-  centerItemCompact: {
-    marginTop: -38,
-  },
-  text: {
-    color: '#313943',
-    fontSize: 12,
-    marginTop: 4,
-  },
-  textCompact: {
-    fontSize: 10,
-    lineHeight: 12,
-    maxWidth: 74,
-    textAlign: 'center',
-  },
+  bar: { backgroundColor: '#101113', borderTopColor: theme.colors.border, borderTopWidth: 1, flexDirection: 'row', height: 76, justifyContent: 'space-around', paddingBottom: 10, paddingTop: 9 },
+  item: { alignItems: 'center', flex: 1, gap: 4 },
+  label: { color: theme.colors.muted, fontSize: 10, fontWeight: '600' },
+  selected: { color: theme.colors.accent },
+  count: { backgroundColor: theme.colors.accent, borderRadius: 10, color: theme.colors.background, fontSize: 9, fontWeight: '900', minWidth: 17, paddingHorizontal: 4, paddingVertical: 2, position: 'absolute', right: -10, textAlign: 'center', top: -6 },
 });

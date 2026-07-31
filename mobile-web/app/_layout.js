@@ -1,13 +1,12 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Sidebar } from '../src/shared/components';
+import { StoreProvider } from '../src/shared/state/StoreProvider';
 
 export default function RootLayout() {
   return (
-    <>
-      <Sidebar />
+    <StoreProvider>
       <Stack screenOptions={{ headerShown: false }} />
-      <StatusBar style="auto" />
-    </>
+      <StatusBar style="light" />
+    </StoreProvider>
   );
 }

@@ -1,11 +1,4 @@
 import { ScreenMessage } from '../../../shared/components';
-
 export default function RegisterScreen() {
-  return (
-    <ScreenMessage
-      pageLabel="Você está no Cadastro"
-      title="Criar conta"
-      description="Esta tela pertence à funcionalidade de autenticação e receberá o formulário de cadastro."
-    />
-  );
+  return <ScreenMessage pageLabel="CONTA DLW" title="Criar conta" description="O cadastro será disponibilizado com a integração segura ao backend." />;
 }

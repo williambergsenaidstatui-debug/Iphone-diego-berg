@@ -1,11 +1,4 @@
 import { ScreenMessage } from '../../../shared/components';
-
 export default function LoginScreen() {
-  return (
-    <ScreenMessage
-      pageLabel="Você está no Login"
-      title="Entrar"
-      description="Aqui você poderá montar o formulário de login e conectá-lo ao endpoint de autenticação do Laravel."
-    />
-  );
+  return <ScreenMessage pageLabel="ACESSO DLW" title="Bem-vindo de volta" description="O acesso à conta será habilitado quando a autenticação Laravel estiver integrada." />;
 }

@@ -1,11 +1,17 @@
-import { ScreenMessage } from '../../../shared/components';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { EmptyState } from '../../../shared/components';
+import { theme } from '../../../shared/constants/theme';
+import { formatCurrency } from '../../../shared/data/products';
+import { cartSubtotal } from '../../../shared/state/store';
+import { useStore } from '../../../shared/state/StoreProvider';
 
 export default function CartScreen() {
-  return (
-    <ScreenMessage
-      pageLabel="Você está no Carrinho"
-      title="Carrinho"
-      description="Aqui ficarão os itens escolhidos, quantidades e o caminho para finalizar a compra."
-    />
-  );
+  const { state, dispatch } = useStore();
+  const subtotal = cartSubtotal(state);
+  if (!state.cart.length) return <SafeAreaView style={styles.safe}><EmptyState icon="bag-outline" title="Seu carrinho está vazio" description="Escolha um iPhone e monte a configuração ideal para você." actionLabel="Ir ao catálogo" onAction={() => router.push('/produtos')} /></SafeAreaView>;
+  return <SafeAreaView style={styles.safe}><ScrollView contentContainerStyle={styles.content}><Text style={styles.eyebrow}>SUA COMPRA</Text><Text style={styles.title}>Carrinho</Text><View style={styles.layout}><View style={styles.lines}>{state.cart.map((item) => <View key={item.key} style={styles.line}><View style={styles.lineCopy}><Text style={styles.name}>{item.name}</Text><Text style={styles.variant}>{item.storage} · {item.color} · {item.condition}</Text><Text style={styles.price}>{formatCurrency(item.price)}</Text></View><View style={styles.actions}><View style={styles.quantity}><Pressable onPress={() => dispatch({ type: 'SET_QUANTITY', key: item.key, quantity: item.quantity - 1 })}><Ionicons name="remove" size={19} color={theme.colors.text} /></Pressable><Text style={styles.quantityText}>{item.quantity}</Text><Pressable onPress={() => dispatch({ type: 'SET_QUANTITY', key: item.key, quantity: item.quantity + 1 })}><Ionicons name="add" size={19} color={theme.colors.text} /></Pressable></View><Pressable onPress={() => dispatch({ type: 'REMOVE_FROM_CART', key: item.key })}><Ionicons name="trash-outline" size={20} color={theme.colors.danger} /></Pressable></View></View>)}</View><View style={styles.summary}><Text style={styles.summaryTitle}>Resumo</Text><View style={styles.totalRow}><Text style={styles.muted}>Subtotal</Text><Text style={styles.total}>{formatCurrency(subtotal)}</Text></View><Text style={styles.note}>Frete e condições serão confirmados no atendimento.</Text><Pressable onPress={() => router.push('/checkout/endereco')} style={styles.primary}><Text style={styles.primaryText}>Continuar compra</Text></Pressable></View></View></ScrollView></SafeAreaView>;
 }
+const styles = StyleSheet.create({ safe: { backgroundColor: theme.colors.background, flex: 1 }, content: { alignSelf: 'center', maxWidth: 1100, padding: 20, width: '100%' }, eyebrow: { color: theme.colors.accent, fontSize: 11, fontWeight: '800', letterSpacing: 2, marginTop: 12 }, title: { color: theme.colors.text, fontSize: 44, fontWeight: '900', marginBottom: 24, marginTop: 8 }, layout: { flexDirection: 'row', flexWrap: 'wrap', gap: 20 }, lines: { flex: 2, gap: 12, minWidth: 300 }, line: { alignItems: 'center', backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: theme.radius.md, borderWidth: 1, flexDirection: 'row', justifyContent: 'space-between', padding: 18 }, lineCopy: { flex: 1 }, name: { color: theme.colors.text, fontSize: 18, fontWeight: '800' }, variant: { color: theme.colors.muted, fontSize: 12, marginTop: 6 }, price: { color: theme.colors.accent, fontWeight: '800', marginTop: 10 }, actions: { alignItems: 'center', gap: 16 }, quantity: { alignItems: 'center', borderColor: theme.colors.border, borderRadius: theme.radius.pill, borderWidth: 1, flexDirection: 'row', gap: 12, padding: 8 }, quantityText: { color: theme.colors.text, fontWeight: '800' }, summary: { backgroundColor: theme.colors.surface, borderRadius: theme.radius.lg, flex: 1, minWidth: 280, padding: 24 }, summaryTitle: { color: theme.colors.text, fontSize: 22, fontWeight: '900' }, totalRow: { alignItems: 'center', borderBottomColor: theme.colors.border, borderBottomWidth: 1, flexDirection: 'row', justifyContent: 'space-between', marginTop: 22, paddingBottom: 18 }, muted: { color: theme.colors.muted }, total: { color: theme.colors.text, fontSize: 22, fontWeight: '900' }, note: { color: theme.colors.muted, fontSize: 12, lineHeight: 18, marginTop: 16 }, primary: { alignItems: 'center', backgroundColor: theme.colors.text, borderRadius: theme.radius.pill, marginTop: 22, padding: 15 }, primaryText: { color: theme.colors.background, fontWeight: '900' } });

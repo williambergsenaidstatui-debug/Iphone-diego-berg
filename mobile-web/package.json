@@ -1,5 +1,5 @@
 {
-  "name": "petshop-mobile-web",
+  "name": "dlw-iphone-store",
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
@@ -7,6 +7,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "test": "node --no-warnings --test tests/*.test.mjs",
     "test:structure": "node scripts/check-structure.mjs"
   },
   "engines": {
@@ -14,6 +15,7 @@
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
+    "@react-native-async-storage/async-storage": "^3.1.1",
     "axios": "^1.18.1",
     "expo": "~54.0.36",
     "expo-constants": "~18.0.13",
